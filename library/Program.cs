@@ -4,7 +4,7 @@ class Progrram
 {
     static List<string> titles = new List<string>();
     static List<string> authors = new List<string>();
-    static List<string> years = new List<string>();
+    static List<int> years = new List<int>();
 
     static void Main()
     {
@@ -17,7 +17,8 @@ class Progrram
             Console.WriteLine("1. Добави книга");
             Console.WriteLine("2. Виж книга");
             Console.WriteLine("3. Изтриване на книга");
-            Console.WriteLine("4. Излизане");
+            Console.WriteLine("4. Търсене на книга");
+            Console.WriteLine("5. Излизане");
             
             string choice = Console.ReadLine();
             switch(choice)
@@ -32,6 +33,9 @@ class Progrram
                     RemoveBook();
                     break;
                 case "4":
+                    FindBook();
+                    break;
+                case "5":
                     Console.WriteLine("Излизане от програмата...");
                     return;
                 default:
@@ -47,25 +51,33 @@ class Progrram
         Console.Write("Въведи автор: ");
         string author = Console.ReadLine();
         Console.Write("Въведи година на издаване: ");
-        string year = Console.ReadLine();
-        titles.Add(title);
-        authors.Add(author);
-        years.Add(year);
-        Console.WriteLine("Книгата е добавена успешно!");
+        int year = int.Parse(Console.ReadLine());
+        if (year < 2026)
+        {
+            titles.Add(title);
+            authors.Add(author);
+            years.Add(year);
+            Console.WriteLine("Книгата е добавена успешно!");
+        }
+        else
+        {
+            Console.WriteLine("Годината на издаване трябва да е по-малка от 2026");
+        }
     }
+
     static void ViewBooks()
     {
-        if(titles.Count == 0)
+        if (titles.Count == 0)
         {
             Console.WriteLine("Няма налични книги");
         }
         else
         {
             Console.WriteLine("Списъка с книги");
-            for(int i =0; i< titles.Count(); i++)
+            for (int i = 0; i < titles.Count; i++)
             {
-                Console.Write($": {i+1}: ");
-                               Console.WriteLine($"Заглавие: {titles[i]}, Автор: {authors[i]}, Година на издаване: {years[i]}");
+                Console.Write($": {i + 1}: ");
+                Console.WriteLine($"Заглавие: {titles[i]}, Автор: {authors[i]}, Година на издаване: {years[i]}");
             }
         }
     }
@@ -86,5 +98,9 @@ class Progrram
             years.RemoveAt(nomerkniga - 1);
             Console.WriteLine("Книгата е изтрита успешно!");
         }
+    }
+    static void FindBook()
+    { 
+
     }
 }
