@@ -16,7 +16,8 @@ class Progrram
             Console.WriteLine("Избери: ");
             Console.WriteLine("1. Добави книга");
             Console.WriteLine("2. Виж книга");
-            Console.WriteLine("3. Излизане");
+            Console.WriteLine("3. Изтриване на книга");
+            Console.WriteLine("4. Излизане");
             
             string choice = Console.ReadLine();
             switch(choice)
@@ -28,6 +29,10 @@ class Progrram
                     ViewBooks();
                     break;
                 case "3":
+                    RemoveBook();
+                    break;
+                case "4":
+                    Console.WriteLine("Излизане от програмата...");
                     return;
                 default:
                     Console.WriteLine("Невалиден опит");
@@ -59,8 +64,27 @@ class Progrram
             Console.WriteLine("Списъка с книги");
             for(int i =0; i< titles.Count(); i++)
             {
+                Console.Write($": {i+1}: ");
                                Console.WriteLine($"Заглавие: {titles[i]}, Автор: {authors[i]}, Година на издаване: {years[i]}");
             }
+        }
+    }
+    static void RemoveBook()
+    {
+        Console.Write("Въведи заглавие на книгата за изтриване: ");
+        int nomerkniga = int.Parse(Console.ReadLine());
+
+        if (nomerkniga < 1 || nomerkniga > titles.Count)
+        {
+            Console.WriteLine("Невалиден номер на книга");
+            return;
+        }
+        else;
+        {
+            titles.RemoveAt(nomerkniga - 1);
+            authors.RemoveAt(nomerkniga - 1);
+            years.RemoveAt(nomerkniga - 1);
+            Console.WriteLine("Книгата е изтрита успешно!");
         }
     }
 }
